@@ -1,0 +1,32 @@
+<div class="container">
+  <h1 class="main-title">Portal de Notícias</h1>
+  <div class="news-list">
+    <div class="news-card" *ngFor="let news of newsList">
+      <h2>{{ news.title }}</h2>
+      <div class="meta">
+        <span class="author">{{ news.author }}</span> |
+        <span class="date">{{ news.date | date: 'dd/MM/yyyy' }}</span>
+      </div>
+      <p class="content">{{ news.content }}</p>
+      <div class="actions">
+        <button (click)="like(news)" class="like-btn">Curtir</button>
+        <span class="likes-badge">{{ news.likes }} curtidas</span>
+      </div>
+      <div class="comment-section">
+        <input
+          [(ngModel)]="news.newComment"
+          placeholder="Digite um comentário..."
+          class="comment-input"
+        />
+        <button (click)="addComment(news)" class="comment-btn">Comentar</button>
+      </div>
+      <ul class="comments-list">
+        <li *ngFor="let comment of news.comments">
+          <span class="comment-author">{{ comment.author }}</span>:
+          <span class="comment-content">{{ comment.content }}</span>
+          <span class="comment-date">({{ comment.date | date: 'short' }})</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
